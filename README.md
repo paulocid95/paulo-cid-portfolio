@@ -13,7 +13,6 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![React / JSX](https://img.shields.io/badge/React_Components-JSX-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
 <p align="center">
   <strong>Interface Web Imersiva &bull; Dark UI Futurista &bull; Animações em Tempo Real a 60 FPS &bull; Engenharia de Software e Dados</strong>
@@ -66,6 +65,7 @@ A interface foi concebida para oferecer uma experiência marcante logo no primei
 - **Revelação Procedural Orientada a Scroll:** Sistema desacoplado com GSAP e `IntersectionObserver` para entrada suave de seções e cartões com *staggered delay* e curvas `power3.out`.
 - **Eliminação de FOUC:** Prevenção de oscilações (*Flash of Unstyled Content*) sincronizada com a finalização do HUD da Splash Screen.
 - **Hero Interativo com Indicador Dinâmico de Contatos:** Microinteração com transição suave e sequencial de ícones dos canais profissionais a cada 2 segundos.
+- **Certificado de Inglês EF SET (C1):** Botão com efeito StarBorder em tons de magenta e logo EF animado (flutuação, brilho pulsante, anéis expansivos e reflexo de luz) com link direto para o certificado oficial, respeitando `prefers-reduced-motion`.
 
 ### 4. 🎵 Player de Áudio Integrado (`AudioPlayer.js` & `AudioPlayer.css`)
 - **Música Ambiente Contínua:** Trilha sonora sintetizada em loop com reprodução suave e sem interrupções durante a navegação.
@@ -105,6 +105,9 @@ paulo-cid-portfolio/
 │   ├── 📄 index.html
 │   └── 📄 curriculo.pdf
 ├── 📄 README.md               # Documentação técnica de alto impacto do repositório
+├── 📄 package.json            # Scripts npm (generate-pdf / build:pdf)
+├── 📁 scripts/
+│   └── ⚡ generate-pdf.js      # Gera curriculo.pdf a partir do curriculo.html via navegador headless
 │
 ├── 🎨 Componentes & Módulos Visuais:
 │   ├── ⚛️ AnimatedContent.jsx  # Componente React Bits de animação fluida orientada a scroll (GSAP)
@@ -154,8 +157,8 @@ Como o projeto é construído em arquitetura web nativa com importações via CD
 
 1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/paulocid95/paulocid.vercel.app.git
-   cd paulocid.vercel.app
+   git clone https://github.com/paulocid95/paulo-cid-portfolio.git
+   cd paulo-cid-portfolio
    ```
 
 2. **Inicie um servidor HTTP local:**
@@ -182,7 +185,7 @@ Como o projeto é construído em arquitetura web nativa com importações via CD
 | :--- | :--- |
 | **Linguagens & Core Web** | HTML5 Semântico, CSS3 Moderno, JavaScript ES6+, JSX |
 | **Frameworks CSS** | Tailwind CSS (CDN com tema customizado estendido) |
-| **Renderização, Animações & Gráficos** | HTML5 Canvas 2D, GSAP (GreenSock), Shaders de Efeito Óptico, Transformações 3D CSS |
+| **Renderização, Animações & Gráficos** | HTML5 Canvas 2D, WebGL2 (Shaders GLSL), GSAP (GreenSock), Shaders de Efeito Óptico, Transformações 3D CSS |
 | **Arquitetura Web-to-Print** | CSS Paged Media (@media print A4), Exportação Vetorial Direta, LocalStorage Theme State |
 | **Tipografia & Ícones** | Google Fonts (*Plus Jakarta Sans*, *Inter*, *JetBrains Mono*), Material Symbols |
 | **Engenharia de Dados & IA** | Python, Pandas, SQLAlchemy, PostgreSQL (Neon Cloud), Google Gemini API |
