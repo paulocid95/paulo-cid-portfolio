@@ -64,6 +64,34 @@
     let isRunning = true;
     let rafId = null;
 
+    // Glow sprites: each particle look (color + glow + size) is rendered once with shadowBlur
+    // and then stamped with drawImage, which is far cheaper than blurring every particle each frame.
+    const spriteCache = new Map();
+    function getGlowSprite(fill, glow, radius, blur) {
+      const r = Math.max(0.5, Math.round(radius * 2) / 2);
+      const key = fill + '|' + glow + '|' + r + '|' + blur + '|' + dpr;
+      let sprite = spriteCache.get(key);
+      if (sprite) return sprite;
+      const half = r + blur * 1.5;
+      const canvasEl = document.createElement('canvas');
+      canvasEl.width = canvasEl.height = Math.ceil(half * 2 * dpr);
+      const sctx = canvasEl.getContext('2d');
+      sctx.scale(dpr, dpr);
+      sctx.shadowBlur = blur;
+      sctx.shadowColor = glow;
+      sctx.fillStyle = fill;
+      sctx.beginPath();
+      sctx.arc(half, half, r, 0, Math.PI * 2);
+      sctx.fill();
+      sprite = { canvas: canvasEl, half };
+      spriteCache.set(key, sprite);
+      return sprite;
+    }
+    function stamp(sprite, x, y) {
+      const size = sprite.half * 2;
+      ctx.drawImage(sprite.canvas, x - sprite.half, y - sprite.half, size, size);
+    }
+
     // Mouse Tracking
     const mouse = {
       x: -9999,
@@ -155,7 +183,9 @@
 
     // Update screen bounds and logo coordinates
     function updatePositions() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (nextDpr !== dpr) spriteCache.clear();
+      dpr = nextDpr;
       width = container.clientWidth || window.innerWidth;
       height = container.clientHeight || window.innerHeight;
 
@@ -268,12 +298,8 @@
 
         p.alpha = p.baseAlpha + Math.sin(now * p.pulseSpeed + p.phase) * 0.14;
 
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = 'rgba(56, 189, 248, 0.8)';
-        ctx.fillStyle = `rgba(186, 230, 253, ${Math.max(0.12, p.alpha)})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = Math.min(1, Math.max(0.12, p.alpha));
+        stamp(getGlowSprite('rgb(186, 230, 253)', 'rgba(56, 189, 248, 0.8)', p.radius, 8), p.x, p.y);
       }
 
       ctx.restore();
@@ -301,8 +327,6 @@
         if (node.state === 'idle') return;
 
         ctx.save();
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = node.palette.glow;
 
         let allHome = true;
 
@@ -361,13 +385,8 @@
           p.y += p.vy;
 
           // Render glowing pixel particle
-          if (node.id === 'mysql') {
-            ctx.shadowColor = p.color;
-          }
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
+          const glow = node.id === 'mysql' ? p.color : node.palette.glow;
+          stamp(getGlowSprite(p.color, glow, p.size, 12), p.x, p.y);
         }
 
         // When all particles return home, restore crisp vector SVG logo
@@ -406,10 +425,13 @@
         node.tiltY += (targetTiltY - node.tiltY) * 0.085;
 
         // Apply interactive 3D perspective tilt to card
-        if (Math.abs(node.tiltX) > 0.02 || Math.abs(node.tiltY) > 0.02) {
-          node.card.style.transform = `perspective(1000px) rotateX(${node.tiltX.toFixed(2)}deg) rotateY(${node.tiltY.toFixed(2)}deg)`;
-        } else {
-          node.card.style.transform = '';
+        // Only touch the DOM when the value actually changes (avoids a style recalc every frame)
+        const transform = Math.abs(node.tiltX) > 0.02 || Math.abs(node.tiltY) > 0.02
+          ? `perspective(1000px) rotateX(${node.tiltX.toFixed(2)}deg) rotateY(${node.tiltY.toFixed(2)}deg)`
+          : '';
+        if (transform !== node.lastTransform) {
+          node.card.style.transform = transform;
+          node.lastTransform = transform;
         }
       });
     }

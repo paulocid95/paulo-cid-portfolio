@@ -1899,24 +1899,30 @@
     const sections = document.querySelectorAll('section[id], main[id]');
     const navLinks = document.querySelectorAll('.nav-link');
 
-    window.addEventListener('scroll', () => {
+    // Atualiza o link ativo no máximo uma vez por frame e só mexe nas classes quando a seção muda
+    let activeSection = null;
+    let navTicking = false;
+    const updateActiveNav = () => {
+      navTicking = false;
       let current = '';
+      const y = window.scrollY;
       sections.forEach(section => {
-        const sectionTop = section.offsetTop - 120;
-        if (pageYOffset >= sectionTop) {
-          current = section.getAttribute('id');
-        }
+        if (y >= section.offsetTop - 120) current = section.getAttribute('id');
       });
-
+      if (current === activeSection) return;
+      activeSection = current;
       navLinks.forEach(link => {
-        link.classList.remove('text-primary', 'font-bold');
-        link.classList.add('text-on-surface-variant');
-        if (link.getAttribute('href') === `#${current}`) {
-          link.classList.add('text-primary', 'font-bold');
-          link.classList.remove('text-on-surface-variant');
-        }
+        const isActive = link.getAttribute('href') === `#${current}`;
+        link.classList.toggle('text-primary', isActive);
+        link.classList.toggle('font-bold', isActive);
+        link.classList.toggle('text-on-surface-variant', !isActive);
       });
-    });
+    };
+    window.addEventListener('scroll', () => {
+      if (navTicking) return;
+      navTicking = true;
+      requestAnimationFrame(updateActiveNav);
+    }, { passive: true });
 
     // React Bits ProfileCard 3D Tilt Engine
     (function initTilt() {
@@ -2162,7 +2168,9 @@
             blueBoost: 1.25,
             vignette: 0.8,
             grain: 0.05,
-            dpr: 1
+            dpr: 1,
+            // Movimento lento: 30 fps fica visualmente igual e reduz pela metade o custo de GPU e dos backdrop-blur por cima
+            fps: 30
           });
         }
       }

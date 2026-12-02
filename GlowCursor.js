@@ -250,6 +250,14 @@
     let lastFrameTime = performance.now();
     let raf = 0;
     let destroyed = false;
+    let cleared = true;
+
+    // Wake the loop only when needed; it goes to sleep once the trail has fully faded
+    const wake = () => {
+      if (raf || destroyed) return;
+      lastFrameTime = performance.now();
+      raf = requestAnimationFrame(render);
+    };
 
     const dpr = Math.min(window.devicePixelRatio || 1, config.maxDevicePixelRatio);
 
@@ -281,6 +289,7 @@
       target.y = y;
       pointerInside = true;
       lastInputTime = performance.now();
+      wake();
     };
 
     const onPointerLeave = () => {
@@ -289,6 +298,7 @@
     };
 
     const render = now => {
+      raf = 0;
       if (destroyed) return;
       const delta = Math.min((now - lastFrameTime) / 16.667, 3);
       lastFrameTime = now;
@@ -333,10 +343,16 @@
 
       const effectiveFade = fade * motionFade;
 
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
+      const drawing = effectiveFade > 0.001;
 
-      if (effectiveFade > 0.001) {
+      // Skip redundant clears of the full-screen canvas while nothing is drawn
+      if (drawing || !cleared) {
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        cleared = !drawing;
+      }
+
+      if (drawing) {
         gl.useProgram(program);
         gl.uniform2f(uResolution, canvas.width, canvas.height);
         gl.uniform2fv(uPoints, pointData);
@@ -359,7 +375,9 @@
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
 
-      raf = requestAnimationFrame(render);
+      // Keep animating while the trail is visible or still fading/settling; otherwise sleep
+      const settled = fadeTarget === 0 && fade < 0.001;
+      if (!settled || drawing) raf = requestAnimationFrame(render);
     };
 
     window.addEventListener('resize', resize);
@@ -369,12 +387,13 @@
     document.addEventListener('mouseleave', onPointerLeave);
 
     resize();
-    raf = requestAnimationFrame(render);
+    wake();
 
     return {
       destroy() {
         destroyed = true;
         cancelAnimationFrame(raf);
+        raf = 0;
         window.removeEventListener('resize', resize);
         window.removeEventListener('pointermove', updatePointer);
         window.removeEventListener('pointerenter', updatePointer);
@@ -384,6 +403,7 @@
       },
       setConfig(newConfig) {
         Object.assign(config, newConfig);
+        wake();
         if (newConfig.blendMode) canvas.style.mixBlendMode = newConfig.blendMode;
       }
     };
