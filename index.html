@@ -1327,7 +1327,7 @@
                   Supply Intelligence: Pipeline de Dados &amp; Assistente de IA para Estoque
                 </h3>
                 <p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
-                  <strong class="text-on-surface">Resolução prática:</strong> Plataforma de engenharia de dados e IA construída em Python e Pandas para tratar bases brutas, realizar modelagem dimensional (Star Schema) e persistência em PostgreSQL na nuvem (Neon) via SQLAlchemy. Conta com Dashboard Analítico Interativo em Streamlit e um Assistente Virtual com IA Generativa (Google Gemini) integrado em tempo real com streaming para diagnóstico de rupturas críticas, comparação estratégica de fornecedores (lead time vs. preço) e recomendações automatizadas de compras.
+                  <strong class="text-on-surface">Resolução prática:</strong> Plataforma de dados e IA em Python que transforma a planilha bagunçada de uma loja em decisão de compra. Higieniza automaticamente arquivos Excel/CSV, persiste os dados em Star Schema no PostgreSQL (Neon) via SQLAlchemy e oferece um painel Streamlit com ranking de risco de fornecedores (nota 0–100), previsão de demanda com competição de modelos (Holt-Winters, Croston) e pedido de compra exportado em Excel por fornecedor. Inclui um assistente de IA (Google Gemini com reserva no Groq) que responde com base nos dados reais do painel, e mais de 200 testes automatizados com pytest.
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-space-md">
                   <span
@@ -1354,6 +1354,12 @@
                   <span
                     class="font-code-sm text-code-sm px-2.5 py-1 rounded bg-surface-container-high text-on-surface-variant">Data
                     Analytics</span>
+                  <span
+                    class="font-code-sm text-code-sm px-2.5 py-1 rounded bg-surface-container-high text-on-surface">statsmodels</span>
+                  <span
+                    class="font-code-sm text-code-sm px-2.5 py-1 rounded bg-surface-container-high text-on-surface">Groq</span>
+                  <span
+                    class="font-code-sm text-code-sm px-2.5 py-1 rounded bg-surface-container-high text-on-surface">pytest</span>
                 </div>
               </div>
               <div
@@ -1370,7 +1376,7 @@
                 <!-- Botão Secundário: Código-fonte no GitHub -->
                 <a aria-label="Código-fonte no GitHub do projeto Supply Intelligence: Pipeline de Dados &amp; Assistente de IA para Estoque"
                   class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg border border-outline-variant/60 bg-surface-container/50 hover:bg-surface-container-high/80 text-on-surface-variant hover:text-primary hover:border-primary/40 font-label-md text-label-md transition-all duration-200 w-full sm:w-auto"
-                  href="https://github.com/paulocid95/pipeline-analise-estoque-python" rel="noopener noreferrer"
+                  href="https://github.com/paulocid95/supply-intelligence" rel="noopener noreferrer"
                   target="_blank">
                   <svg class="w-4 h-4 fill-current transition-colors" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill-rule="evenodd" clip-rule="evenodd"
