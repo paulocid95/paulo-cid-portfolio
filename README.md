@@ -13,6 +13,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![React / JSX](https://img.shields.io/badge/React_Components-JSX-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
 <p align="center">
   <strong>Interface Web Imersiva &bull; Dark UI Futurista &bull; Animações em Tempo Real a 60 FPS &bull; Engenharia de Software e Dados</strong>
@@ -105,6 +106,7 @@ paulo-cid-portfolio/
 │   ├── 📄 index.html
 │   └── 📄 curriculo.pdf
 ├── 📄 README.md               # Documentação técnica de alto impacto do repositório
+├── 📄 LICENSE                 # Licença MIT do projeto
 ├── 📄 package.json            # Scripts npm (generate-pdf / build:pdf)
 ├── 📁 scripts/
 │   └── ⚡ generate-pdf.js      # Gera curriculo.pdf a partir do curriculo.html via navegador headless
