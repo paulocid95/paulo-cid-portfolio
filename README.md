@@ -87,7 +87,7 @@ A interface foi concebida para oferecer uma experiência marcante logo no primei
 O portfólio serve como vitrine para soluções reais de engenharia, destacando a união entre análise preditiva, automação e inteligência artificial:
 
 ### 🏆 Supply Intelligence: Pipeline de Dados & Assistente de IA para Estoque
-Plataforma em Python que transforma a planilha de uma loja em decisão de compra: higienização de dados, Star Schema no PostgreSQL (Neon), ranking de fornecedores, previsão de demanda, pedido de compra em Excel e assistente de IA (Gemini + Groq).
+Plataforma em Python que transforma a planilha de uma loja em decisão de compra: higienização de dados, Star Schema no PostgreSQL (Neon), ranking de fornecedores, previsão de demanda, pedido de compra em Excel, assistente de IA (Gemini + Groq) e um vídeo de apresentação narrado de 3 minutos feito em código com Remotion.
 
 🔗 [App online](https://estoque-dashboard-live.streamlit.app) · [Repositório e documentação completa](https://github.com/paulocid95/supply-intelligence)
 
