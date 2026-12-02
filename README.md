@@ -86,21 +86,9 @@ A interface foi concebida para oferecer uma experiência marcante logo no primei
 O portfólio serve como vitrine para soluções reais de engenharia, destacando a união entre análise preditiva, automação e inteligência artificial:
 
 ### 🏆 Supply Intelligence: Pipeline de Dados & Assistente de IA para Estoque
-Uma plataforma completa de engenharia de dados e inteligência artificial para otimização de suprimentos e previsão de rupturas de estoque:
+Plataforma em Python que transforma a planilha de uma loja em decisão de compra: higienização de dados, Star Schema no PostgreSQL (Neon), ranking de fornecedores, previsão de demanda, pedido de compra em Excel e assistente de IA (Gemini + Groq).
 
-```mermaid
-flowchart LR
-    A[Bases de Dados Brutas] -->|ETL em Python & Pandas| B(Modelagem Star Schema)
-    B -->|Persistência SQLAlchemy| C[(PostgreSQL na Nuvem - Neon)]
-    C -->|Consultas Analíticas| D[Dashboard Streamlit Cloud]
-    C -->|Contexto & Métricas| E[Assistente IA - Gemini 3.8 Flash]
-    E -->|Streaming de Insights| D
-```
-
-- **Pipeline ETL com Python & Pandas:** Tratamento, higienização, deduplicação e normalização de bases transacionais de estoque e compras.
-- **Modelagem Dimensional (Star Schema):** Tabelas fato e dimensão estruturadas para alta performance analítica persistidas em PostgreSQL hospedado na nuvem (**Neon Database**) com **SQLAlchemy**.
-- **Dashboard Executivo no Streamlit Cloud:** Visualização em tempo real de KPIs de giro, curva ABC, ponto de reposição e eficiência de capital.
-- **Assistente Virtual com Google Gemini (`gemini-3.8-flash`):** Chatbot conversacional com respostas em tempo real (streaming) especializado em diagnóstico de rupturas de fornecimento, análise estratégica de *lead time vs. preço* e geração automatizada de relatórios de compras.
+🔗 [App online](https://estoque-dashboard-live.streamlit.app) · [Repositório e documentação completa](https://github.com/paulocid95/supply-intelligence)
 
 ---
 

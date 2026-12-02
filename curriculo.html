@@ -1278,7 +1278,10 @@
                             <span class="tech-pill">SQLAlchemy</span>
                             <span class="tech-pill">Pandas</span>
                             <span class="tech-pill">Star Schema</span>
-                            <a href="https://github.com/paulocid95?tab=repositories" target="_blank"
+                            <span class="tech-pill">statsmodels</span>
+                            <span class="tech-pill">Groq</span>
+                            <span class="tech-pill">pytest</span>
+                            <a href="https://github.com/paulocid95/supply-intelligence" target="_blank"
                                 rel="noopener noreferrer" class="project-link" title="Acessar código-fonte no GitHub">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.5">
@@ -1292,21 +1295,21 @@
 
                         <ul class="bullet-list">
                             <li>
-                                <strong>Plataforma de Dados & IA de Ponta a Ponta:</strong> Arquitetura robusta em
-                                <strong>Python</strong> e <strong>Pandas</strong> para higienização e modelagem
-                                dimensional
-                                (<strong>Star Schema</strong>) persistida em <strong>PostgreSQL (Neon Cloud)</strong>
-                                via
-                                <strong>SQLAlchemy</strong>.
+                                <strong>Higienização & Engenharia de Dados:</strong> Leitura de planilhas Excel/CSV
+                                bagunçadas com detecção automática de colunas, limpeza em <strong>Python</strong> e
+                                <strong>Pandas</strong> e modelagem <strong>Star Schema</strong> no
+                                <strong>PostgreSQL (Neon)</strong> via <strong>SQLAlchemy</strong>.
                             </li>
                             <li>
-                                <strong>Dashboard Executivo & IA Conversacional:</strong> Aplicação interativa em
-                                <strong>Streamlit</strong> integrada em tempo real via streaming à API do
-                                <strong>Google Gemini</strong> (<code>gemini-3.8-flash</code>) para análise automatizada
-                                de
-                                rupturas críticas, comparação de fornecedores (lead time vs. preço) e geração de planos
-                                de suprimentos
-                                estruturados em Markdown.
+                                <strong>Previsão & Compras:</strong> Painel em <strong>Streamlit</strong> com ranking de
+                                risco de fornecedores (nota 0–100), previsão de demanda com competição de modelos
+                                (Holt-Winters, Croston via <strong>statsmodels</strong>) e pedido de compra em Excel por
+                                fornecedor.
+                            </li>
+                            <li>
+                                <strong>IA & Qualidade:</strong> Assistente com <strong>Google Gemini</strong> e reserva
+                                no <strong>Groq</strong>, respondendo com base nos dados reais do painel; mais de 200
+                                testes com <strong>pytest</strong>.
                             </li>
                         </ul>
                     </div>
